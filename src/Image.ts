@@ -9,12 +9,19 @@ import { add, subtract } from './compare/index.ts';
 import type { MultiplyOptions } from './compare/multiply.ts';
 import { multiply } from './compare/multiply.ts';
 import type {
+  GrainPairStats,
   HistogramOptions,
   MeanOptions,
   MedianOptions,
   VarianceOptions,
 } from './compute/index.ts';
-import { histogram, mean, median, variance } from './compute/index.ts';
+import {
+  grainPair,
+  histogram,
+  mean,
+  median,
+  variance,
+} from './compute/index.ts';
 import { correctColor } from './correctColor/index.ts';
 import type {
   DrawCircleOnImageOptions,
@@ -784,6 +791,15 @@ export class Image {
    */
   public variance(options?: VarianceOptions): number[] {
     return variance(this, options);
+  }
+
+  /**
+   * Pair every cell with the cell immediately to its right within the same
+   * row and return the horizontal grain statistics.
+   * @returns The `scatter`, `gather` and `even` pair statistics.
+   */
+  public grainPair(): GrainPairStats {
+    return grainPair(this);
   }
 
   // DRAW

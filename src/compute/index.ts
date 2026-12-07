@@ -3,3 +3,4 @@ export * from './histogram.ts';
 export * from './median.ts';
 export * from './getExtrema.ts';
 export * from './variance.ts';
+export * from './grainPair.ts';
